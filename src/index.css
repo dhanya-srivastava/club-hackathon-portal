@@ -167,3 +167,9 @@ form .btn { justify-self: start; }
   margin-top: -24px;
   margin-bottom: 24px;
 }
+.character-count {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: right;
+  margin-top: 5px;
+}
