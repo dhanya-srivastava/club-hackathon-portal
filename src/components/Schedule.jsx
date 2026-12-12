@@ -22,6 +22,7 @@ function matches(event, filter) {
 export default function Schedule() {
   const [filter, setFilter] = useState('All')
   const visible = EVENTS.filter((e) => matches(e, filter))
+  const sessionCount = visible.length
 
   return (
     <section id="schedule" className="section section-alt">
@@ -40,6 +41,9 @@ export default function Schedule() {
             </button>
           ))}
         </div>
+        <p className="schedule-count" aria-live="polite">
+          Showing {sessionCount} {sessionCount === 1 ? 'session' : 'sessions'}
+        </p>
 
         <ol className="timeline">
           {visible.map((e) => (

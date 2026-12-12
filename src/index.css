@@ -161,3 +161,9 @@ form .btn { justify-self: start; }
   .info-item, .info-item:first-child, .info-item:nth-child(3) { border-left: 0; padding-left: 0; }
   .info-item:not(:first-child) { border-top: 1px solid var(--border); }
 }
+.schedule-count {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-top: -24px;
+  margin-bottom: 24px;
+}
