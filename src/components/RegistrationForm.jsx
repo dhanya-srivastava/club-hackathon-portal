@@ -1,5 +1,14 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+useEffect(() => {
+  if (firstErrorRef.current) {
+    document.getElementById(firstErrorRef.current)?.focus()
+    firstErrorRef.current = null
+  }
+}, [errors])
+
+const firstErrorRef = useRef(null)
 
 export const TRACKS = [
   'Decentralized Finance (DeFi)',
@@ -52,7 +61,17 @@ export default function RegistrationForm({ onRegister }) {
     e.preventDefault()
     const found = validate(values)
     setErrors(found)
-    if (Object.keys(found).length > 0) return
+    if (Object.keys(found).length > 0) {
+      const firstInvalidField = Object.keys(found)[0]
+      firstErrorRef.current = firstInvalidField
+      return
+    }
+  const focusFirstError = () => {
+    if (firstErrorRef.current) {
+      document.getElementById(firstErrorRef.current)?.focus()
+      firstErrorRef.current = null
+    }
+  }
 
     onRegister({
       teamName: values.teamName.trim(),
@@ -86,7 +105,7 @@ export default function RegistrationForm({ onRegister }) {
           </div>
         )}
 
-        <form onSubmit={submit} noValidate>
+        <form onSubmit={submit} noValidate onInvalidCapture={focusFirstError}>
           <Field label="Team name" id="teamName" error={errors.teamName}>
             <input type="text" autoComplete="off" {...props('teamName')} />
           </Field>
